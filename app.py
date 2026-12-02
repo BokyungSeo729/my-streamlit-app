@@ -3705,7 +3705,8 @@ with main_column:
                     show_status(status_ph, "busy", "⏳ 잠시만 기다려 주세요...")
                     transcript = client.audio.transcriptions.create(model="whisper-1", file=("question.wav", audio_value.getvalue(), "audio/wav"), language="ko")
                     pending_question = transcript.text.strip()
-                except Exception:
+                except Exception as e:
+                    st.exception(e)
                     fail_question("음성 인식에 실패했습니다. API 설정을 확인해 주세요.")
                 if not pending_question:
                     fail_question("음성을 인식하지 못했습니다. 다시 말씀해 주세요.")
