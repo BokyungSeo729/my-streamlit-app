@@ -3706,8 +3706,10 @@ with main_column:
                     transcript = client.audio.transcriptions.create(model="whisper-1", file=("question.wav", audio_value.getvalue(), "audio/wav"), language="ko")
                     pending_question = transcript.text.strip()
                 except Exception as e:
-                    st.exception(e)
-                    fail_question("음성 인식에 실패했습니다. API 설정을 확인해 주세요.")
+                    import traceback
+                    print("음성 인식 에러:", repr(e), flush=True)
+                    traceback.print_exc()
+                    fail_question(f"음성 인식에 실패했습니다: {e}")
                 if not pending_question:
                     fail_question("음성을 인식하지 못했습니다. 다시 말씀해 주세요.")
         if not pending_question and schedule_clicked:  # 회의록 일정 등록 버튼을 눌렀다면
